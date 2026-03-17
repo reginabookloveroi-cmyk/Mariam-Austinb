@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShopifyExpert | Store Design, Speed & Conversion</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & ROOT ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --bg:#040404;--bg2:#0a0a0a;--bg3:#111;--bg4:#161616;--bg5:#1c1c1c;
+  --o:#FF6B00;--ol:#FF8C33;--od:rgba(255,107,0,.1);--ob:rgba(255,107,0,.25);
+  --g:#39FF14;--gd:rgba(57,255,20,.1);--gb:rgba(57,255,20,.22);
+  --w:#fff;--gr:#555;--grl:#888;--bd:rgba(255,255,255,.07);--bdh:rgba(255,255,255,.12);
+  --r:rgba(255,60,50,.12);
+}
+body{background:var(--bg);color:var(--w);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.65}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.7}
+
+/* PROGRESS BAR */
+#pbar{position:fixed;top:0;left:0;width:0%;height:2px;background:linear-gradient(90deg,var(--o),var(--ol));z-index:9999;box-shadow:0 0 8px rgba(255,107,0,.5)}
+
+/* ─── NAV ───────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;height:64px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(4,4,4,.88);backdrop-filter:blur(28px);border-bottom:1px solid var(--bd);transition:background .3s,border-color .3s}
+nav.scrolled{background:rgba(4,4,4,.97);border-bottom-color:rgba(255,107,0,.12)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.12em}
+.nav-logo em{color:var(--o);font-style:normal}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links a{font-size:.72rem;color:var(--gr);letter-spacing:.07em;text-transform:uppercase;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--o);transition:width .3s}
+.nav-links a:hover{color:var(--w)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-dot{display:flex;align-items:center;gap:7px;font-size:.68rem;color:var(--g);letter-spacing:.07em;text-transform:uppercase}
+.green-dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.nav-btn{background:var(--o);color:#fff;padding:9px 20px;border-radius:6px;font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:none;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.nav-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+.nav-btn:hover::before{left:100%}
+.nav-btn:hover{background:var(--ol);box-shadow:0 8px 24px rgba(255,107,0,.4)}
+
+/* ─── HERO ───────────────────────────────────────── */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 5% 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(255,107,0,.09) 0%,transparent 60%);pointer-events:none}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,107,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,.025) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;opacity:.6}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--od);border:1px solid var(--ob);padding:5px 16px;border-radius:100px;font-size:.68rem;color:var(--o);letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,11vw,10rem);letter-spacing:.03em;line-height:.88;margin-bottom:28px}
+.hero h1 .lo{color:var(--o)}
+.hero h1 .lg{color:var(--g)}
+.hero-sub{color:var(--grl);font-size:1.05rem;max-width:560px;margin:0 auto 40px;line-height:1.75}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--o);color:#fff;padding:14px 30px;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.04em;transition:all .25s;border:none;cursor:pointer;position:relative;overflow:hidden}
+.btn-p::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .55s}
+.btn-p:hover::before{left:100%}
+.btn-p:hover{background:var(--ol);transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,107,0,.35)}
+.btn-s{display:inline-block;border:1px solid var(--bd);color:var(--grl);padding:13px 28px;border-radius:8px;font-family:'Syne',sans-serif;font-weight:600;font-size:.88rem;transition:all .25s}
+.btn-s:hover{border-color:var(--ob);color:var(--o)}
+
+/* Hero stat cards */
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:700px;margin:0 auto 50px}
+.hstat{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:18px 16px;text-align:center;transition:all .3s}
+.hstat:hover{border-color:var(--ob);transform:translateY(-4px)}
+.hstat-n{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--o);letter-spacing:.04em;line-height:1;display:block}
+.hstat-l{font-size:.66rem;color:var(--gr);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+
+/* Floating cards */
+.fc{position:absolute;background:rgba(10,10,10,.95);border:1px solid var(--bd);border-radius:12px;padding:10px 15px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.6)}
+.fc-i{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.fc-l{font-size:.58rem;color:var(--gr);margin-bottom:1px}
+.fc-v{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700}
+.fc-g{color:var(--g)}
+.fc-o{color:var(--o)}
+.fc1{top:22%;left:5%;animation:floatY 3.5s ease-in-out infinite}
+.fc2{top:28%;right:5%;animation:floatY 3.5s ease-in-out infinite;animation-delay:1.2s}
+.fc3{bottom:22%;left:7%;animation:floatY 3.5s ease-in-out infinite;animation-delay:0.6s}
+.fc4{bottom:26%;right:6%;animation:floatY 3.5s ease-in-out infinite;animation-delay:1.8s}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.62rem;color:var(--gr);letter-spacing:.12em;text-transform:uppercase;margin-top:20px}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,107,0,.5),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+
+/* ─── SCROLLING STRIP ────────────────────────────── */
+.strip{padding:16px 0;background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);overflow:hidden}
+.strip-inner{display:flex;gap:56px;align-items:center;animation:scroll 28s linear infinite;width:max-content}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.si{display:flex;align-items:center;gap:10px;font-size:.75rem;color:var(--gr);white-space:nowrap;letter-spacing:.06em;text-transform:uppercase}
+.si span{color:var(--o);font-size:.9rem}
+
+/* ─── SHARED SECTION STYLES ──────────────────────── */
+.sec-wrap{padding:100px 5%;max-width:1380px;margin:0 auto}
+.sec-tag{display:inline-flex;align-items:center;gap:10px;font-size:.65rem;color:var(--o);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.sec-tag::before{content:'';width:14px;height:2px;background:var(--o);border-radius:2px}
+.sec-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4vw,3.8rem);letter-spacing:.04em;line-height:.92;margin-bottom:14px}
+.sec-h em{color:var(--o);font-style:normal}
+.sec-sub{color:var(--grl);font-size:.92rem;line-height:1.75;max-width:560px}
+.center{text-align:center;margin:0 auto}
+.center .sec-tag{justify-content:center}
+.center .sec-tag::before{display:none}
+.center .sec-sub{margin:0 auto}
+
+/* REVEAL */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:1;transform:none}
+.reveal.in{animation:fadeUp .75s ease forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}
+
+/* ─── GOALS SECTION ──────────────────────────────── */
+#goals{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.goals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.goal-card{background:var(--bg3);border:1px solid var(--bd);border-radius:20px;padding:32px;position:relative;transition:all .35s;cursor:default;transform-style:preserve-3d}
+.goal-card:hover{border-color:rgba(255,107,0,.3);transform:translateY(-8px) rotateX(3deg);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.goal-ico{font-size:2rem;display:block;margin-bottom:16px}
+.goal-t{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px}
+.goal-d{font-size:.8rem;color:var(--gr);line-height:1.65;margin-bottom:18px}
+.goal-list{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.gl{display:flex;align-items:center;gap:7px;font-size:.75rem;color:var(--grl)}
+.gl-dot{width:4px;height:4px;border-radius:50%;background:var(--o);flex-shrink:0}
+.goal-link{font-size:.75rem;color:var(--o);font-family:'Syne',sans-serif;font-weight:600;display:flex;align-items:center;gap:5px;transition:gap .2s}
+.goal-card:hover .goal-link{gap:10px}
+
+/* ─── SERVICES SECTION ───────────────────────────── */
+.svc-filter{display:flex;gap:10px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
+.svc-btn{background:var(--bg3);border:1px solid var(--bd);color:var(--gr);padding:8px 20px;border-radius:100px;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.svc-btn.active,.svc-btn:hover{background:var(--od);border-color:var(--ob);color:var(--o)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc-card{background:var(--bg3);border:1px solid var(--bd);border-radius:20px;padding:28px;position:relative;overflow:hidden;transition:all .35s;transform-style:preserve-3d}
+.svc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.svc-card:hover{border-color:rgba(255,107,0,.22);transform:translateY(-6px) rotateX(2deg);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-card.featured{border-color:rgba(255,107,0,.3);background:linear-gradient(145deg,rgba(255,107,0,.05),var(--bg3))}
+.svc-card.featured::after{transform:scaleX(1)}
+.svc-badge{position:absolute;top:16px;right:16px;background:var(--o);color:#fff;font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase}
+.svc-badge.green{background:rgba(57,255,20,.15);color:var(--g);border:1px solid var(--gb)}
+.svc-num{font-family:'Bebas Neue',sans-serif;font-size:.75rem;color:var(--o);letter-spacing:.12em;margin-bottom:12px;opacity:.6}
+.svc-ico{font-size:1.8rem;display:block;margin-bottom:12px}
+.svc-t{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700;margin-bottom:8px}
+.svc-d{font-size:.79rem;color:var(--gr);line-height:1.65;margin-bottom:16px}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.stag{font-size:.62rem;background:var(--od);border:1px solid var(--ob);color:var(--o);padding:3px 9px;border-radius:100px;font-family:'Syne',sans-serif;font-weight:600}
+.svc-dur{display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--gr);margin-bottom:16px}
+.svc-dur-dot{width:5px;height:5px;border-radius:50%;background:var(--g);box-shadow:0 0 6px var(--g)}
+.svc-result{background:var(--gd);border:1px solid var(--gb);border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.svc-result-l{font-size:.62rem;color:var(--gr)}
+.svc-result-v{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--g)}
+.svc-cta{margin-top:18px;width:100%;padding:11px;background:transparent;border:1px solid var(--bd);color:var(--w);font-family:'Syne',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;cursor:pointer;transition:all .25s}
+.svc-cta:hover{border-color:var(--o);color:var(--o)}
+.svc-card.featured .svc-cta{background:var(--o);border-color:transparent;box-shadow:0 8px 24px rgba(255,107,0,.3)}
+.svc-card.featured .svc-cta:hover{background:var(--ol)}
+
+/* ─── PROCESS SECTION ────────────────────────────── */
+#process{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;position:relative}
+.process-grid::before{content:'';position:absolute;top:32px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,107,0,.3) 20%,rgba(255,107,0,.3) 80%,transparent);pointer-events:none}
+.proc-card{background:var(--bg3);border:1px solid var(--bd);border-radius:20px;padding:28px;text-align:center;transition:all .3s}
+.proc-card:hover{border-color:var(--ob);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.proc-num{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--o);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--o);margin:0 auto 18px;position:relative;z-index:2;transition:all .3s}
+.proc-card:hover .proc-num{background:var(--o);color:#fff;box-shadow:0 0 24px rgba(255,107,0,.5)}
+.proc-ico{font-size:1.4rem;display:block;margin-bottom:12px}
+.proc-t{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:8px}
+.proc-d{font-size:.78rem;color:var(--gr);line-height:1.6}
+
+/* ─── RESULTS SECTION ────────────────────────────── */
+.results-phases{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;align-items:start}
+.phase-list{display:flex;flex-direction:column;gap:4px}
+.phase{background:var(--bg3);border:1px solid var(--bd);border-radius:16px;padding:24px;transition:all .3s;cursor:default}
+.phase:hover{border-color:var(--ob);background:var(--bg4)}
+.phase-tag{font-size:.62rem;color:var(--o);letter-spacing:.12em;text-transform:uppercase;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:8px}
+.phase-t{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:8px}
+.phase-d{font-size:.78rem;color:var(--gr);line-height:1.6;margin-bottom:16px}
+.phase-metrics{display:flex;gap:12px;flex-wrap:wrap}
+.pm{display:flex;flex-direction:column;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;min-width:70px}
+.pm-v{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--g)}
+.pm-l{font-size:.58rem;color:var(--gr);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+.results-panel{background:var(--bg3);border:1px solid var(--bd);border-radius:24px;padding:30px;position:sticky;top:90px}
+.rp-title{font-family:'Syne',sans-serif;font-size:.7rem;color:var(--gr);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+.m-row{margin-bottom:18px}
+.m-top{display:flex;justify-content:space-between;margin-bottom:7px;font-size:.78rem}
+.m-lbl{color:var(--grl)}
+.m-v{font-family:'Syne',sans-serif;font-weight:700;color:var(--o)}
+.m-v.gv{color:var(--g)}
+.bar-track{height:6px;background:rgba(255,255,255,.05);border-radius:100px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#96BF48,#c5e87a);width:0;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.rp-sep{height:1px;background:var(--bd);margin:20px 0}
+.conv-big{background:rgba(57,255,20,.07);border:1px solid rgba(57,255,20,.2);border-radius:12px;padding:18px;text-align:center;margin-bottom:16px}
+.conv-n{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--g);letter-spacing:.04em;display:block;line-height:1}
+.conv-l{font-size:.7rem;color:var(--gr);margin-top:4px}
+.rp-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rp-box{background:var(--bg);border-radius:10px;padding:14px;text-align:center}
+.rp-box-n{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.04em;display:block;line-height:1;margin-bottom:3px}
+.rp-box-l{font-size:.62rem;color:var(--gr)}
+
+/* RESULTS STATS */
+.results-counters{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-bottom:60px}
+.rc{background:var(--bg3);padding:30px 20px;text-align:center;transition:background .3s}
+.rc:hover{background:var(--bg4)}
+.rc-n{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--o);letter-spacing:.04em;display:block;line-height:1;margin-bottom:6px}
+.rc-l{font-size:.7rem;color:var(--gr);line-height:1.4}
+
+/* ─── PRICING ─────────────────────────────────────── */
+#pricing{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:100px 5%}
+.pricing-toggle{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:50px}
+.tog-lbl{font-size:.8rem;color:var(--gr);font-family:'Syne',sans-serif;font-weight:600}
+.tog-lbl.active{color:var(--w)}
+.tog{width:46px;height:24px;background:var(--bg3);border:1px solid var(--bd);border-radius:100px;cursor:pointer;position:relative;transition:background .3s}
+.tog-knob{width:18px;height:18px;border-radius:50%;background:var(--o);position:absolute;top:2px;left:3px;transition:left .3s;box-shadow:0 0 8px rgba(255,107,0,.4)}
+.tog.active .tog-knob{left:23px}
+.tog.active{background:var(--od)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
+.price-card{background:var(--bg3);border:1px solid var(--bd);border-radius:24px;padding:40px 32px;position:relative;transition:all .35s;transform-style:preserve-3d;overflow:hidden}
+.price-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.03),transparent);border-radius:24px;pointer-events:none}
+.price-card:hover{transform:translateY(-10px) rotateX(3deg);border-color:rgba(255,107,0,.25);box-shadow:0 36px 70px rgba(0,0,0,.6)}
+.price-card.pop{border-color:rgba(255,107,0,.4);background:linear-gradient(145deg,rgba(255,107,0,.06),var(--bg3));transform:scale(1.04)}
+.price-card.pop:hover{transform:scale(1.04) translateY(-10px) rotateX(3deg)}
+.pop-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--o),var(--ol));color:#fff;padding:5px 18px;border-radius:100px;font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px rgba(255,107,0,.4)}
+.price-dur{display:inline-flex;align-items:center;gap:6px;background:var(--od);border:1px solid var(--ob);padding:4px 12px;border-radius:100px;font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;color:var(--o);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.price-name{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gr);margin-bottom:10px}
+.price-amt{font-family:'Bebas Neue',sans-serif;font-size:3.6rem;letter-spacing:.02em;line-height:1;color:var(--o)}
+.price-orig{font-size:.8rem;color:#444;text-decoration:line-through;margin-left:6px;font-family:'DM Sans',sans-serif;vertical-align:middle}
+.price-sep{height:1px;background:var(--bd);margin:18px 0}
+.price-feats{display:flex;flex-direction:column;gap:9px;margin-bottom:26px}
+.pf{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--grl);padding:6px 8px;border-radius:7px;transition:all .2s}
+.pf:hover{background:rgba(255,107,0,.05);transform:translateX(5px);color:var(--w)}
+.pf-ck{width:18px;height:18px;border-radius:50%;background:rgba(57,255,20,.12);border:1px solid rgba(57,255,20,.25);display:flex;align-items:center;justify-content:center;font-size:.58rem;color:var(--g);flex-shrink:0}
+.pop .pf-ck{background:var(--od);border-color:var(--ob);color:var(--o)}
+.price-btn{width:100%;padding:13px;background:transparent;border:1px solid var(--bd);color:var(--w);font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.price-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transition:left .5s}
+.price-btn:hover::before{left:100%}
+.price-btn:hover{border-color:var(--o);color:var(--o)}
+.pop .price-btn{background:linear-gradient(135deg,var(--o),var(--ol));border-color:transparent;box-shadow:0 8px 24px rgba(255,107,0,.3)}
+.pop .price-btn:hover{box-shadow:0 14px 38px rgba(255,107,0,.5);transform:translateY(-2px)}
+.pricing-note{text-align:center;margin-top:28px;font-size:.74rem;color:var(--gr)}
+
+/* ─── 7-DAY AUDIT CHALLENGE ──────────────────────── */
+#challenge{position:relative;overflow:hidden;padding:100px 5%;text-align:center;background:var(--bg)}
+.challenge-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(255,107,0,.1) 0%,transparent 70%);pointer-events:none}
+.challenge-inner{position:relative;z-index:2;max-width:700px;margin:0 auto}
+.challenge-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gd);border:1px solid var(--gb);padding:6px 18px;border-radius:100px;font-size:.68rem;color:var(--g);letter-spacing:.1em;text-transform:uppercase;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:22px}
+.ch-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,12vw,11rem);color:var(--o);letter-spacing:.04em;line-height:.85;display:block}
+.ch-unit{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,4rem);color:var(--gr);letter-spacing:.08em;display:block;margin-bottom:20px}
+.ch-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:.04em;line-height:.92;margin-bottom:18px}
+.ch-h em{color:var(--o);font-style:normal}
+.ch-p{color:var(--grl);font-size:.92rem;line-height:1.75;max-width:500px;margin:0 auto 32px}
+.ch-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:40px 0;max-width:600px;margin-left:auto;margin-right:auto}
+.ch-step{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:12px 6px;text-align:center}
+.ch-step-n{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--o)}
+.ch-step-l{font-size:.52rem;color:var(--gr);margin-top:2px;line-height:1.3}
+
+/* ─── TESTIMONIALS MARQUEE ───────────────────────── */
+#testimonials{padding:80px 0;overflow:hidden;background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.testi-head{text-align:center;padding:0 5%;margin-bottom:50px}
+.marquee-wrap{display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.marquee-row{display:flex;gap:16px;width:max-content}
+.marquee-row.r1{animation:marquee1 35s linear infinite}
+.marquee-row.r2{animation:marquee2 40s linear infinite}
+@keyframes marquee1{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes marquee2{0%{transform:translateX(-50%)}100%{transform:translateX(0%)}}
+.tcard{background:var(--bg3);border:1px solid var(--bd);border-radius:18px;padding:24px;min-width:300px;flex-shrink:0;transition:border-color .3s}
+.tcard:hover{border-color:var(--ob)}
+.tc-bars{display:flex;gap:4px;margin-bottom:14px}
+.tc-bar{height:2.5px;width:28px;background:var(--o);border-radius:100px}
+.tc-q{font-size:.82rem;color:var(--grl);line-height:1.65;font-style:italic;margin-bottom:14px}
+.tc-q strong{color:var(--w);font-style:normal}
+.tc-who{display:flex;align-items:center;gap:10px}
+.tc-av{width:30px;height:30px;border-radius:50%;background:var(--o);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;flex-shrink:0}
+.tc-name{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:var(--w)}
+.tc-tag{font-size:.62rem;color:var(--gr)}
+.tc-result{margin-top:10px;background:var(--gd);border:1px solid var(--gb);border-radius:6px;padding:5px 10px;font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;color:var(--g);display:inline-block}
+
+/* ─── FINAL CTA ───────────────────────────────────── */
+#final-cta{padding:120px 5%;text-align:center;position:relative;overflow:hidden}
+.fcta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(255,107,0,.1) 0%,transparent 65%);pointer-events:none}
+.fcta-inner{position:relative;z-index:2;max-width:700px;margin:0 auto}
+.fcta-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,7rem);letter-spacing:.04em;line-height:.88;margin-bottom:22px}
+.fcta-h em{color:var(--o)}
+.fcta-sub{color:var(--grl);font-size:1rem;line-height:1.75;max-width:540px;margin:0 auto 40px}
+.url-wrap{display:flex;gap:0;max-width:500px;margin:0 auto 14px}
+.url-input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--bd);border-right:none;padding:14px 18px;color:var(--w);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;border-radius:8px 0 0 8px;transition:border-color .2s}
+.url-input:focus{border-color:var(--ob)}
+.url-input::placeholder{color:var(--gr)}
+.url-submit{background:var(--o);color:#fff;border:none;padding:14px 24px;border-radius:0 8px 8px 0;font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.04em;cursor:pointer;transition:all .2s;white-space:nowrap;position:relative;overflow:hidden}
+.url-submit::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+.url-submit:hover::before{left:100%}
+.url-submit:hover{background:var(--ol)}
+#auditOk{display:none;font-size:.8rem;color:var(--g);margin-bottom:16px;text-align:center}
+.fcta-note{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.72rem;color:var(--gr);flex-wrap:wrap}
+.fcta-note span{color:var(--grl)}
+.fcta-sep{opacity:.3}
+.cta-trust{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+.ct{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--gr)}
+.ct-ico{font-size:1rem}
+
+/* ─── CONTACT MODAL ───────────────────────────────── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9100;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--bd);border-radius:28px;padding:48px;max-width:560px;width:100%;position:relative;max-height:90vh;overflow-y:auto}
+.modal h3{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.06em;margin-bottom:8px}
+.modal-sub{font-size:.85rem;color:var(--grl);margin-bottom:28px;line-height:1.6}
+.modal-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--gr);font-size:1.4rem;cursor:pointer;transition:color .2s;font-family:'Syne',sans-serif}
+.modal-close:hover{color:var(--w)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:span 2}
+.form-label{font-size:.68rem;color:var(--gr);letter-spacing:.08em;text-transform:uppercase;font-family:'Syne',sans-serif;font-weight:600}
+.form-input{background:rgba(255,255,255,.04);border:1px solid var(--bd);padding:12px 15px;border-radius:9px;color:var(--w);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s;resize:none}
+.form-input:focus{border-color:var(--ob)}
+.form-input::placeholder{color:var(--gr)}
+.form-submit{width:100%;margin-top:6px;padding:14px;background:var(--o);color:#fff;border:none;border-radius:9px;font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.form-submit:hover{background:var(--ol);transform:translateY(-1px);box-shadow:0 10px 28px rgba(255,107,0,.35)}
+.modal-success{display:none;text-align:center;padding:20px 0}
+.modal-success .success-ico{font-size:3rem;margin-bottom:16px}
+.modal-success h4{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.modal-success p{font-size:.84rem;color:var(--grl);line-height:1.65}
+.modal-info{margin-top:28px;padding-top:22px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:10px}
+.mi{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--grl)}
+.mi-ico{font-size:1rem}
+
+/* ─── FOOTER ──────────────────────────────────────── */
+footer{padding:60px 5% 36px;background:var(--bg);border-top:1px solid var(--bd)}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.ft-brand .ft-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.12em;margin-bottom:12px}
+.ft-brand .ft-logo em{color:var(--o);font-style:normal}
+.ft-brand p{font-size:.8rem;color:var(--gr);line-height:1.65;max-width:240px}
+.ft-col h4{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--w);margin-bottom:16px}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ft-col ul a{font-size:.78rem;color:var(--gr);transition:color .2s}
+.ft-col ul a:hover{color:var(--o)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--bd);flex-wrap:wrap;gap:12px}
+.fb-copy{font-size:.72rem;color:var(--gr)}
+.fb-dot{display:flex;align-items:center;gap:7px;font-size:.68rem;color:var(--g)}
+
+/* LIVE BADGE */
+.live-badge{position:fixed;bottom:28px;right:28px;background:rgba(4,4,4,.95);border:1px solid rgba(57,255,20,.3);padding:10px 18px;border-radius:100px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(20px);z-index:900;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:lbFloat 4s ease-in-out infinite}
+@keyframes lbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.lb-dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:blink 2s infinite}
+.lb-txt{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.lb-n{color:var(--g)}
+
+/* POPUP */
+.proof-popup{position:fixed;bottom:28px;left:28px;background:rgba(10,10,10,.95);border:1px solid var(--bd);padding:13px 17px;border-radius:14px;display:flex;align-items:center;gap:12px;backdrop-filter:blur(16px);box-shadow:0 8px 36px rgba(0,0,0,.6);transform:translateY(200%);transition:.5s cubic-bezier(.175,.885,.32,1.275);z-index:900;max-width:290px}
+.proof-popup.show{transform:translateY(0)}
+.pp-ico{width:36px;height:36px;background:var(--od);border:1px solid var(--ob);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.pp-t{font-family:'Syne',sans-serif;font-size:.76rem;font-weight:700;margin-bottom:2px}
+.pp-s{font-size:.65rem;color:var(--gr)}
+
+/* ─── GLOW DIVIDER ────────────────────────────────── */
+.gd{height:1px;background:linear-gradient(90deg,transparent,rgba(255,107,0,.4),transparent);border:none;margin:0}
+
+/* ─── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:1100px){
+  .svc-grid,.goals-grid,.pricing-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .process-grid::before{display:none}
+  .results-phases{grid-template-columns:1fr;gap:40px}
+  .results-panel{position:static}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .ch-steps{grid-template-columns:repeat(4,1fr)}
+  .results-counters{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .svc-grid,.goals-grid,.pricing-grid,.process-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  nav{padding:0 4%}
+  .fc1,.fc2,.fc3,.fc4{display:none}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .price-card.pop{transform:scale(1)}
+  .price-card.pop:hover{transform:translateY(-8px)}
+  .ch-steps{grid-template-columns:repeat(4,1fr)}
+  .modal-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:span 1}
+  .footer-top{grid-template-columns:1fr}
+  .live-badge{bottom:16px;right:16px}
+  .proof-popup{left:12px;right:12px;bottom:16px;max-width:none}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="pbar"></div>
+
+<!-- LIVE BADGE -->
+<div class="live-badge">
+  <span class="lb-dot"></span>
+  <span class="lb-txt">Live: <span class="lb-n" id="lbN">3</span> Stores Being Fixed</span>
+</div>
+
+<!-- PROOF POPUP -->
+<div class="proof-popup" id="proofPopup">
+  <div class="pp-ico" id="ppIco">💰</div>
+  <div>
+    <div class="pp-t" id="ppT">New Result</div>
+    <div class="pp-s" id="ppS">Store conversion boosted</div>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalForm">
+      <h3>Get In Touch</h3>
+      <p class="modal-sub">Have questions about fixing your store? Send a message and I will get back to you within 24 hours with honest answers.</p>
+      <div class="modal-grid">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Your full name" id="mName"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="your@email.com" id="mEmail"/>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Your Store URL</label>
+          <input class="form-input" type="text" placeholder="yourstore.myshopify.com" id="mStore"/>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">What is happening with your store?</label>
+          <textarea class="form-input" rows="3" placeholder="Tell me what you are experiencing..." id="mMsg"></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitModal()">Send Message →</button>
+      <div class="modal-info">
+        <div class="mi"><span class="mi-ico">📧</span>fixmyshopifystore@email.com</div>
+        <div class="mi"><span class="mi-ico">⏱</span>Response within 24 hours guaranteed</div>
+        <div class="mi"><span class="mi-ico">🔒</span>Your store details are kept completely private</div>
+      </div>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <div class="success-ico">⚡</div>
+      <h4>Message Sent!</h4>
+      <p>I will personally review your store and respond within 24 hours with a clear breakdown of what needs to change. No charge, no pitch.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">SHOPIFY<em>EXPERT</em></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#goals">Problems</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#challenge">Audit</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#final-cta">Start Now</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-dot"><span class="green-dot"></span>Slots Open</div>
+    <button class="nav-btn" onclick="openModal()">Get In Touch</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+
+  <div class="fc fc1">
+    <div class="fc-i" style="background:var(--od)">📦</div>
+    <div><div class="fc-l">New Orders Today</div><div class="fc-v fc-g">+23 Confirmed ↑</div></div>
+  </div>
+  <div class="fc fc2">
+    <div class="fc-i" style="background:rgba(57,255,20,.1)">⚡</div>
+    <div><div class="fc-l">Page Speed Score</div><div class="fc-v fc-g">38 → 96 / 100</div></div>
+  </div>
+  <div class="fc fc3">
+    <div class="fc-i" style="background:var(--od)">📈</div>
+    <div><div class="fc-l">Conversion Rate</div><div class="fc-v fc-o">0.8% → 4.7%</div></div>
+  </div>
+  <div class="fc fc4">
+    <div class="fc-i" style="background:rgba(57,255,20,.1)">💰</div>
+    <div><div class="fc-l">Revenue Increase</div><div class="fc-v fc-g">3x After Fix</div></div>
+  </div>
+
+  <div class="hero-tag reveal"><span class="green-dot"></span>Professional Shopify Expert · Est. 2026</div>
+  <h1 class="reveal d1">
+    FIX YOUR<br/>
+    <span class="lo">SHOPIFY</span><br/>
+    <span class="lg">STORE.</span>
+  </h1>
+  <p class="hero-sub reveal d2">Stores built for real conversion. Identify every problem, fix every blocker, and turn your traffic into consistent daily sales. This is Shopify done right.</p>
+  <div class="hero-btns reveal d3">
+    <a href="#services" class="btn-p">Explore Services →</a>
+    <a href="#process" class="btn-s">How It Works</a>
+  </div>
+
+  <div class="hero-stats reveal d4">
+    <div class="hstat">
+      <span class="hstat-n"><span class="count" data-t="100">0</span>+</span>
+      <span class="hstat-l">Stores Fixed</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-n"><span class="count" data-t="48" data-dec="true">0</span>★</span>
+      <span class="hstat-l">Avg Rating</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-n"><span class="count" data-t="3">0</span>x</span>
+      <span class="hstat-l">Revenue Lift</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-n">FREE</span>
+      <span class="hstat-l">First Audit</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint reveal d5">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- SCROLLING STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="si"><span>🎨</span> Store Design</div>
+    <div class="si"><span>⚡</span> Speed Optimization</div>
+    <div class="si"><span>📦</span> Product Upload</div>
+    <div class="si"><span>📣</span> Social Media</div>
+    <div class="si"><span>📧</span> Klaviyo Email</div>
+    <div class="si"><span>🎬</span> AI Video Trailers</div>
+    <div class="si"><span>🔍</span> Shopify SEO</div>
+    <div class="si"><span>🆓</span> Free Audit</div>
+    <div class="si"><span>🎨</span> Store Design</div>
+    <div class="si"><span>⚡</span> Speed Optimization</div>
+    <div class="si"><span>📦</span> Product Upload</div>
+    <div class="si"><span>📣</span> Social Media</div>
+    <div class="si"><span>📧</span> Klaviyo Email</div>
+    <div class="si"><span>🎬</span> AI Video Trailers</div>
+    <div class="si"><span>🔍</span> Shopify SEO</div>
+    <div class="si"><span>🆓</span> Free Audit</div>
+  </div>
+</div>
+
+<hr class="gd"/>
+
+<!-- GOALS / PROBLEMS -->
+<section id="goals">
+  <div class="sec-wrap">
+    <div class="center reveal">
+      <div class="sec-tag">What Is Killing Your Sales</div>
+      <h2 class="sec-h">What problem is<br/><em>draining your store?</em></h2>
+      <p class="sec-sub">Choose the issue that matches what you are experiencing. Every problem below has a direct, proven fix.</p>
+    </div>
+    <div class="goals-grid" style="margin-top:56px">
+      <div class="goal-card reveal d1">
+        <span class="goal-ico">🐌</span>
+        <div class="goal-t">Slow Loading Speed</div>
+        <div class="goal-d">A score below 50 means buyers leave before your store finishes loading. Every second costs you sales.</div>
+        <div class="goal-list">
+          <div class="gl"><span class="gl-dot"></span>Speed score rebuilt above 90</div>
+          <div class="gl"><span class="gl-dot"></span>App bloat removed and replaced</div>
+          <div class="gl"><span class="gl-dot"></span>Images compressed and lazy-loaded</div>
+        </div>
+        <a href="#services" class="goal-link">Fix My Speed →</a>
+      </div>
+      <div class="goal-card reveal d2">
+        <span class="goal-ico">📱</span>
+        <div class="goal-t">Broken Mobile Layout</div>
+        <div class="goal-d">72% of your traffic is on phones. If your mobile layout is broken, most of your buyers cannot use your store.</div>
+        <div class="goal-list">
+          <div class="gl"><span class="gl-dot"></span>Full mobile rebuild and testing</div>
+          <div class="gl"><span class="gl-dot"></span>Touch targets and button sizing fixed</div>
+          <div class="gl"><span class="gl-dot"></span>Tested on all screen sizes</div>
+        </div>
+        <a href="#services" class="goal-link">Fix My Mobile →</a>
+      </div>
+      <div class="goal-card reveal d3">
+        <span class="goal-ico">🚫</span>
+        <div class="goal-t">No Trust Signals</div>
+        <div class="goal-d">First-time buyers decide in 8 seconds. No reviews, no badges, no guarantees means no sale.</div>
+        <div class="goal-list">
+          <div class="gl"><span class="gl-dot"></span>Trust badges placed strategically</div>
+          <div class="gl"><span class="gl-dot"></span>Review system set up properly</div>
+          <div class="gl"><span class="gl-dot"></span>Return and security policies visible</div>
+        </div>
+        <a href="#services" class="goal-link">Build My Trust →</a>
+      </div>
+      <div class="goal-card reveal d1">
+        <span class="goal-ico">📭</span>
+        <div class="goal-t">No Abandoned Cart Recovery</div>
+        <div class="goal-d">70% of people who add to cart never buy. Without follow-up emails that money is gone permanently.</div>
+        <div class="goal-list">
+          <div class="gl"><span class="gl-dot"></span>Klaviyo abandoned cart flows live</div>
+          <div class="gl"><span class="gl-dot"></span>Welcome and post-purchase sequences</div>
+          <div class="gl"><span class="gl-dot"></span>Win-back campaigns automated</div>
+        </div>
+        <a href="#services" class="goal-link">Recover My Carts →</a>
+      </div>
+      <div class="goal-card reveal d2">
+        <span class="goal-ico">🔍</span>
+        <div class="goal-t">No Organic Traffic</div>
+        <div class="goal-d">Google sends free buyers to stores that are optimized. If your SEO is weak, you are paying for every single visitor.</div>
+        <div class="goal-list">
+          <div class="gl"><span class="gl-dot"></span>On-page SEO for all products</div>
+          <div class="gl"><span class="gl-dot"></span>Meta titles, descriptions and schema</div>
+          <div class="gl"><span class="gl-dot"></span>Site structure and speed optimized</div>
+        </div>
+        <a href="#services" class="goal-link">Rank My Store →</a>
+      </div>
+      <div class="goal-card reveal d3">
+        <span class="goal-ico">😵</span>
+        <div class="goal-t">Confusing Store Design</div>
+        <div class="goal-d">If buyers cannot find what they want in 3 clicks they leave. A messy store sends them straight to your competitor.</div>
+        <div class="goal-list">
+          <div class="gl"><span class="gl-dot"></span>Full store redesign from scratch</div>
+          <div class="gl"><span class="gl-dot"></span>Navigation rebuilt for conversion</div>
+          <div class="gl"><span class="gl-dot"></span>Homepage rebuilt to close sales</div>
+        </div>
+        <a href="#services" class="goal-link">Redesign My Store →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gd"/>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-wrap">
+    <div class="center reveal">
+      <div class="sec-tag">Services</div>
+      <h2 class="sec-h">Your complete<br/><em>store fix system</em></h2>
+      <p class="sec-sub">Every service below is a direct fix for a specific problem costing your store sales right now.</p>
+    </div>
+    <div style="height:40px"></div>
+    <div class="svc-grid">
+      <div class="svc-card featured reveal d1">
+        <div class="svc-badge">Most Popular</div>
+        <div class="svc-num">01</div>
+        <span class="svc-ico">🏗</span>
+        <div class="svc-t">Store Design & Redesign</div>
+        <div class="svc-d">Full Shopify store built from scratch or completely redesigned. Every page built to move buyers toward checkout.</div>
+        <div class="svc-tags"><span class="stag">Homepage</span><span class="stag">Product Pages</span><span class="stag">Mobile First</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>3–4 Days</div>
+        <div class="svc-result"><span class="svc-result-l">Expected Outcome</span><span class="svc-result-v">Conv. 1% → 4.7%</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Get Started →</button>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-num">02</div>
+        <span class="svc-ico">⚡</span>
+        <div class="svc-t">Speed & Performance Rebuild</div>
+        <div class="svc-d">Remove app bloat, compress images, and clean the code. Page speed above 90 on every device.</div>
+        <div class="svc-tags"><span class="stag">Speed 99/100</span><span class="stag">Core Web Vitals</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>1–2 Days</div>
+        <div class="svc-result"><span class="svc-result-l">Speed Score</span><span class="svc-result-v">38 → 96/100</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Fix My Speed →</button>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-num">03</div>
+        <span class="svc-ico">🎨</span>
+        <div class="svc-t">Theme Customization</div>
+        <div class="svc-d">Custom Shopify theme sections, brand-matched colors, and a layout that is impossible to forget.</div>
+        <div class="svc-tags"><span class="stag">Liquid Code</span><span class="stag">Brand Identity</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>2–3 Days</div>
+        <div class="svc-result"><span class="svc-result-l">Store Looks</span><span class="svc-result-v">100% Unique</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Customize Theme →</button>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-num">04</div>
+        <span class="svc-ico">📧</span>
+        <div class="svc-t">Klaviyo Email Setup</div>
+        <div class="svc-d">Abandoned cart recovery, welcome flows, and post-purchase sequences that generate revenue 24/7.</div>
+        <div class="svc-tags"><span class="stag">Abandoned Cart</span><span class="stag">Automations</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>1–2 Days</div>
+        <div class="svc-result"><span class="svc-result-l">Cart Recovery</span><span class="svc-result-v">-70% Abandonment</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Set Up Email →</button>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-num">05</div>
+        <span class="svc-ico">🔍</span>
+        <div class="svc-t">Shopify SEO</div>
+        <div class="svc-d">Full on-page SEO so Google sends buyers who are already searching for what you sell directly to your store.</div>
+        <div class="svc-tags"><span class="stag">On-Page SEO</span><span class="stag">Schema</span><span class="stag">Meta Tags</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>2–3 Days</div>
+        <div class="svc-result"><span class="svc-result-l">Organic Traffic</span><span class="svc-result-v">+60% Growth</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Improve SEO →</button>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-num">06</div>
+        <span class="svc-ico">🎬</span>
+        <div class="svc-t">AI Video Trailers</div>
+        <div class="svc-d">Cinematic AI-powered product and brand videos that make your store look like a serious professional business.</div>
+        <div class="svc-tags"><span class="stag">4K Quality</span><span class="stag">Brand Videos</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>1–2 Days</div>
+        <div class="svc-result"><span class="svc-result-l">Content</span><span class="svc-result-v">Stop-Scroll Quality</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Get Videos →</button>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-num">07</div>
+        <span class="svc-ico">📣</span>
+        <div class="svc-t">Marketing & Social Media</div>
+        <div class="svc-d">Paid ads and social media management that sends real buyers to your store at the right time.</div>
+        <div class="svc-tags"><span class="stag">Meta Ads</span><span class="stag">TikTok</span><span class="stag">Instagram</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>Ongoing</div>
+        <div class="svc-result"><span class="svc-result-l">Ad Performance</span><span class="svc-result-v">ROAS Positive</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Run My Ads →</button>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-num">08</div>
+        <span class="svc-ico">📦</span>
+        <div class="svc-t">Product Upload & Research</div>
+        <div class="svc-d">Products uploaded the right way with optimized titles, descriptions, images, and tags that rank and convert.</div>
+        <div class="svc-tags"><span class="stag">SEO Titles</span><span class="stag">Image Optimization</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>1–3 Days</div>
+        <div class="svc-result"><span class="svc-result-l">Product Pages</span><span class="svc-result-v">Rank & Convert</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Upload Products →</button>
+      </div>
+      <div class="svc-card featured reveal d3">
+        <div class="svc-badge green">FREE</div>
+        <div class="svc-num">09</div>
+        <span class="svc-ico">🆓</span>
+        <div class="svc-t">Free Store Audit</div>
+        <div class="svc-d">Before spending anything, message me. I review your entire store and send you a full breakdown of every problem costing you sales.</div>
+        <div class="svc-tags"><span class="stag">No Payment</span><span class="stag">No Commitment</span></div>
+        <div class="svc-dur"><span class="svc-dur-dot"></span>Within 24 Hours</div>
+        <div class="svc-result"><span class="svc-result-l">Cost to You</span><span class="svc-result-v">Completely Free</span></div>
+        <button class="svc-cta" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Request Audit →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gd"/>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="sec-wrap">
+    <div class="center reveal">
+      <div class="sec-tag">The Process</div>
+      <h2 class="sec-h">Four steps to a<br/><em>store that converts</em></h2>
+      <p class="sec-sub">From first message to finished store. A clear path with a clear outcome at every single stage.</p>
+    </div>
+    <div class="process-grid">
+      <div class="proc-card reveal d1">
+        <div class="proc-num">01</div>
+        <span class="proc-ico">🎯</span>
+        <div class="proc-t">Send Me Your Store</div>
+        <div class="proc-d">Message me your store URL. No payment, no commitment. Just tell me what is happening and I take a look the same day.</div>
+      </div>
+      <div class="proc-card reveal d2">
+        <div class="proc-num">02</div>
+        <span class="proc-ico">📋</span>
+        <div class="proc-t">Free Audit Delivered</div>
+        <div class="proc-d">I go through your full store — speed, layout, trust signals, mobile, SEO, checkout. Every problem gets found and written up.</div>
+      </div>
+      <div class="proc-card reveal d3">
+        <div class="proc-num">03</div>
+        <span class="proc-ico">🔥</span>
+        <div class="proc-t">We Agree & I Build</div>
+        <div class="proc-d">Once you approve the plan I start work immediately. Clear timeline, updates throughout, no surprises at delivery.</div>
+      </div>
+      <div class="proc-card reveal d4">
+        <div class="proc-num">04</div>
+        <span class="proc-ico">📊</span>
+        <div class="proc-t">Your Store Converts</div>
+        <div class="proc-d">Faster, cleaner, fully optimized. Buyers trust it, phones work on it, and orders start coming in from traffic you already have.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gd"/>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="sec-wrap">
+    <div class="center reveal">
+      <div class="sec-tag">Proven Results</div>
+      <h2 class="sec-h">Progress is<br/><em>measurable</em></h2>
+      <p class="sec-sub">Real data from real stores. Every metric below comes from actual before and after comparisons on completed projects.</p>
+    </div>
+
+    <div class="results-counters reveal" style="margin-top:50px">
+      <div class="rc"><span class="rc-n"><span class="count" data-t="100">0</span>+</span><div class="rc-l">Shopify Stores Fixed & Rebuilt</div></div>
+      <div class="rc"><span class="rc-n"><span class="count" data-t="48" data-dec="true">0</span>★</span><div class="rc-l">Average Client Rating Across All Orders</div></div>
+      <div class="rc"><span class="rc-n"><span class="count" data-t="3">0</span>x</span><div class="rc-l">Average Revenue Increase After Full Build</div></div>
+      <div class="rc"><span class="rc-n">FREE</span><div class="rc-l">Full Audit Before You Spend a Single Dollar</div></div>
+    </div>
+
+    <div class="results-phases">
+      <div class="phase-list reveal d1">
+        <div class="phase">
+          <div class="phase-tag">Days 1–2</div>
+          <div class="phase-t">Foundation Fix</div>
+          <div class="phase-d">Speed rebuilt, app bloat removed, mobile layout tested and fixed. Store loads fast and displays correctly on every device.</div>
+          <div class="phase-metrics">
+            <div class="pm"><span class="pm-v">+40%</span><span class="pm-l">Speed</span></div>
+            <div class="pm"><span class="pm-v">96/100</span><span class="pm-l">Score</span></div>
+            <div class="pm"><span class="pm-v">2x</span><span class="pm-l">Load</span></div>
+          </div>
+        </div>
+        <div class="phase" style="margin-top:4px">
+          <div class="phase-tag">Days 2–4</div>
+          <div class="phase-t">Conversion Upgrade</div>
+          <div class="phase-d">Trust signals added, product pages rebuilt, navigation cleaned, and checkout friction removed. Visitors now have a reason to buy.</div>
+          <div class="phase-metrics">
+            <div class="pm"><span class="pm-v">+70%</span><span class="pm-l">Trust</span></div>
+            <div class="pm"><span class="pm-v">-55%</span><span class="pm-l">Bounce</span></div>
+            <div class="pm"><span class="pm-v">3.2%</span><span class="pm-l">Conv.</span></div>
+          </div>
+        </div>
+        <div class="phase" style="margin-top:4px">
+          <div class="phase-tag">Days 4+</div>
+          <div class="phase-t">Revenue Acceleration</div>
+          <div class="phase-d">Klaviyo flows live, SEO optimized, marketing running. The store works around the clock recovering carts and bringing back past visitors.</div>
+          <div class="phase-metrics">
+            <div class="pm"><span class="pm-v">4.7%</span><span class="pm-l">Conv.</span></div>
+            <div class="pm"><span class="pm-v">-70%</span><span class="pm-l">Cart Ab.</span></div>
+            <div class="pm"><span class="pm-v">3x</span><span class="pm-l">Revenue</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-panel reveal d2">
+        <div class="rp-title">What Improves After a Full Build</div>
+        <div class="m-row">
+          <div class="m-top"><span class="m-lbl">Page Load Speed</span><span class="m-v">38 → <span id="sp96">0</span>/100</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="96"></div></div>
+        </div>
+        <div class="m-row">
+          <div class="m-top"><span class="m-lbl">Mobile Usability Score</span><span class="m-v">45 → <span id="sp98">0</span>/100</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="98"></div></div>
+        </div>
+        <div class="m-row">
+          <div class="m-top"><span class="m-lbl">SEO Performance</span><span class="m-v gv">+60% Improvement</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="78"></div></div>
+        </div>
+        <div class="m-row">
+          <div class="m-top"><span class="m-lbl">Customer Trust Score</span><span class="m-v gv">Significantly Higher</span></div>
+          <div class="bar-track"><div class="bar-fill" data-w="92"></div></div>
+        </div>
+        <div class="rp-sep"></div>
+        <div class="conv-big">
+          <span class="conv-n">0.8% → <span id="convR">0.0</span>%</span>
+          <div class="conv-l">Average Conversion Rate After Full Store Optimization</div>
+        </div>
+        <div class="rp-2col">
+          <div class="rp-box"><span class="rp-box-n" style="color:var(--o)">-70%</span><div class="rp-box-l">Cart Abandonment Reduction</div></div>
+          <div class="rp-box"><span class="rp-box-n" style="color:var(--g)">3x</span><div class="rp-box-l">Average Revenue Increase</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gd"/>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="center reveal">
+      <div class="sec-tag" style="justify-content:center">Investment</div>
+      <h2 class="sec-h" style="text-align:center">Choose your<br/><em>fix package</em></h2>
+      <p class="sec-sub" style="text-align:center;margin:0 auto">Every plan begins with a free store audit. You see what needs fixing before committing to anything.</p>
+    </div>
+
+    <div class="pricing-grid" style="margin-top:56px">
+      <div class="price-card reveal d1">
+        <div class="price-dur"><span class="green-dot"></span>3–4 Days</div>
+        <div class="price-name">Starter</div>
+        <div style="display:flex;align-items:baseline;margin-bottom:8px">
+          <span class="price-amt">$299</span>
+          <span class="price-orig">$499</span>
+        </div>
+        <div class="price-sep"></div>
+        <div class="price-feats">
+          <div class="pf"><div class="pf-ck">✓</div>Full store design or redesign</div>
+          <div class="pf"><div class="pf-ck">✓</div>Up to 5 pages built and optimized</div>
+          <div class="pf"><div class="pf-ck">✓</div>Mobile layout fixed on all devices</div>
+          <div class="pf"><div class="pf-ck">✓</div>Basic trust signals added</div>
+          <div class="pf"><div class="pf-ck">✓</div>Speed optimization included</div>
+          <div class="pf"><div class="pf-ck">✓</div>Free audit before we start</div>
+        </div>
+        <button class="price-btn" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Get Started →</button>
+      </div>
+
+      <div class="price-card pop reveal d2">
+        <div class="pop-tag">Most Popular</div>
+        <div class="price-dur"><span class="green-dot"></span>4–6 Days</div>
+        <div class="price-name" style="color:var(--o)">Growth</div>
+        <div style="display:flex;align-items:baseline;margin-bottom:8px">
+          <span class="price-amt">$799</span>
+          <span class="price-orig">$1,299</span>
+        </div>
+        <div class="price-sep" style="background:rgba(255,107,0,.2)"></div>
+        <div class="price-feats">
+          <div class="pf"><div class="pf-ck">✓</div>Full store design or redesign</div>
+          <div class="pf"><div class="pf-ck">✓</div>Up to 15 pages built and optimized</div>
+          <div class="pf"><div class="pf-ck">✓</div>Speed score above 90 guaranteed</div>
+          <div class="pf"><div class="pf-ck">✓</div>Klaviyo email flows set up</div>
+          <div class="pf"><div class="pf-ck">✓</div>Full SEO optimization</div>
+          <div class="pf"><div class="pf-ck">✓</div>AI video trailer included</div>
+          <div class="pf"><div class="pf-ck">✓</div>Social media setup</div>
+          <div class="pf"><div class="pf-ck">✓</div>Free audit before we start</div>
+        </div>
+        <button class="price-btn" onclick="document.getElementById('final-cta').scrollIntoView({behavior:'smooth'})">Start Growth Plan →</button>
+      </div>
+
+      <div class="price-card reveal d3">
+        <div class="price-dur"><span class="green-dot"></span>7–10 Days</div>
+        <div class="price-name">Enterprise</div>
+        <div style="display:flex;align-items:baseline;margin-bottom:8px">
+          <span class="price-amt">$1,999</span>
+          <span class="price-orig">$3,500</span>
+        </div>
+        <div class="price-sep"></div>
+        <div class="price-feats">
+          <div class="pf"><div class="pf-ck">✓</div>Full store architecture build</div>
+          <div class="pf"><div class="pf-ck">✓</div>Unlimited pages, custom development</div>
+          <div class="pf"><div class="pf-ck">✓</div>Advanced Shopify SEO system</div>
+          <div class="pf"><div class="pf-ck">✓</div>Klaviyo full automation suite</div>
+          <div class="pf"><div class="pf-ck">✓</div>Paid ads setup and strategy</div>
+          <div class="pf"><div class="pf-ck">✓</div>Multiple AI video trailers</div>
+          <div class="pf"><div class="pf-ck">✓</div>30-day post-delivery support</div>
+          <div class="pf"><div class="pf-ck">✓</div>Conversion rate optimization</div>
+        </div>
+        <button class="price-btn" onclick="openModal()">Contact for Enterprise →</button>
+      </div>
+    </div>
+    <p class="pricing-note">All prices are one-time fees. No monthly charges. Message me before committing to any plan.</p>
+  </div>
+</section>
+
+<hr class="gd"/>
+
+<!-- AUDIT CHALLENGE -->
+<section id="challenge">
+  <div class="challenge-glow"></div>
+  <div class="challenge-inner reveal">
+    <div class="challenge-badge"><span class="green-dot"></span>Free Audit Challenge</div>
+    <span class="ch-big">7</span>
+    <span class="ch-unit">Day Challenge</span>
+    <h2 class="ch-h">Your store audit<br/><em>starts now</em></h2>
+    <p class="ch-p">Send me your store today. In 7 days I will identify every conversion blocker, speed issue, mobile problem, and missed revenue opportunity in your store. Zero cost. Zero pressure.</p>
+
+    <div class="ch-steps">
+      <div class="ch-step"><div class="ch-step-n">1</div><div class="ch-step-l">Send Store URL</div></div>
+      <div class="ch-step"><div class="ch-step-n">2</div><div class="ch-step-l">Speed Check</div></div>
+      <div class="ch-step"><div class="ch-step-n">3</div><div class="ch-step-l">Mobile Review</div></div>
+      <div class="ch-step"><div class="ch-step-n">4</div><div class="ch-step-l">Trust Analysis</div></div>
+      <div class="ch-step"><div class="ch-step-n">5</div><div class="ch-step-l">SEO Check</div></div>
+      <div class="ch-step"><div class="ch-step-n">6</div><div class="ch-step-l">Full Report</div></div>
+      <div class="ch-step" style="border-color:var(--ob)"><div class="ch-step-n" style="color:var(--g)">7</div><div class="ch-step-l" style="color:var(--g)">Action Plan</div></div>
+    </div>
+
+    <a href="#final-cta" class="btn-p" style="margin-top:10px">Start My Audit →</a>
+  </div>
+</section>
+
+<hr class="gd"/>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-head reveal">
+    <div class="sec-tag" style="justify-content:center">Client Results</div>
+    <h2 class="sec-h" style="text-align:center">Store owners<br/><em>in motion</em></h2>
+    <p class="sec-sub" style="text-align:center;margin:0 auto">Real results from real stores. Every number here is a direct outcome from completed work.</p>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-row r1">
+      <!-- Row 1 x2 for seamless loop -->
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"My conversion rate went from <strong>0.9% to 4.2%</strong> in three weeks. I was running ads the whole time. It was the store the entire time."</div><div class="tc-who"><div class="tc-av">JM</div><div><div class="tc-name">James M.</div><div class="tc-tag">Fashion Store · UK</div></div></div><span class="tc-result">-12 lbs profit margin increase</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Speed went from <strong>score 28 to 96</strong>. Organic traffic jumped 40% the following month. Wish I had done this a year ago."</div><div class="tc-who"><div class="tc-av">SK</div><div><div class="tc-name">Sarah K.</div><div class="tc-tag">Supplements · USA</div></div></div><span class="tc-result">Speed 96/100 ✓</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Klaviyo setup alone recovered <strong>over $3,400</strong> in the first 30 days from abandoned carts I was leaving behind every day."</div><div class="tc-who"><div class="tc-av">DR</div><div><div class="tc-name">David R.</div><div class="tc-tag">Home Decor · Canada</div></div></div><span class="tc-result">$3,400 recovered month 1</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Store redesign was delivered in 3 days. The new layout looks completely professional. <strong>First week sales tripled</strong>."</div><div class="tc-who"><div class="tc-av">LP</div><div><div class="tc-name">Laura P.</div><div class="tc-tag">Jewellery Store · AU</div></div></div><span class="tc-result">Revenue 3x week 1</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"The free audit showed me <strong>14 problems</strong> I did not know existed. Fixed them all and conversion went from 1.1% to 3.8%."</div><div class="tc-who"><div class="tc-av">MT</div><div><div class="tc-name">Mike T.</div><div class="tc-tag">Electronics · UAE</div></div></div><span class="tc-result">1.1% → 3.8% conversion</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Mobile layout was completely broken. <strong>72% of my traffic was on phones</strong> and nobody was buying. Fixed in 2 days. Sales immediately started."</div><div class="tc-who"><div class="tc-av">AW</div><div><div class="tc-name">Alex W.</div><div class="tc-tag">Clothing Brand · UK</div></div></div><span class="tc-result">Mobile fixed in 2 days</span></div>
+      <!-- Duplicate for loop -->
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"My conversion rate went from <strong>0.9% to 4.2%</strong> in three weeks. I was running ads the whole time. It was the store the entire time."</div><div class="tc-who"><div class="tc-av">JM</div><div><div class="tc-name">James M.</div><div class="tc-tag">Fashion Store · UK</div></div></div><span class="tc-result">-12 lbs profit margin increase</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Speed went from <strong>score 28 to 96</strong>. Organic traffic jumped 40% the following month. Wish I had done this a year ago."</div><div class="tc-who"><div class="tc-av">SK</div><div><div class="tc-name">Sarah K.</div><div class="tc-tag">Supplements · USA</div></div></div><span class="tc-result">Speed 96/100 ✓</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Klaviyo setup alone recovered <strong>over $3,400</strong> in the first 30 days from abandoned carts I was leaving behind every day."</div><div class="tc-who"><div class="tc-av">DR</div><div><div class="tc-name">David R.</div><div class="tc-tag">Home Decor · Canada</div></div></div><span class="tc-result">$3,400 recovered month 1</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Store redesign was delivered in 3 days. The new layout looks completely professional. <strong>First week sales tripled</strong>."</div><div class="tc-who"><div class="tc-av">LP</div><div><div class="tc-name">Laura P.</div><div class="tc-tag">Jewellery Store · AU</div></div></div><span class="tc-result">Revenue 3x week 1</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"The free audit showed me <strong>14 problems</strong> I did not know existed. Fixed them all and conversion went from 1.1% to 3.8%."</div><div class="tc-who"><div class="tc-av">MT</div><div><div class="tc-name">Mike T.</div><div class="tc-tag">Electronics · UAE</div></div></div><span class="tc-result">1.1% → 3.8% conversion</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Mobile layout was completely broken. <strong>72% of my traffic was on phones</strong> and nobody was buying. Fixed in 2 days. Sales immediately started."</div><div class="tc-who"><div class="tc-av">AW</div><div><div class="tc-name">Alex W.</div><div class="tc-tag">Clothing Brand · UK</div></div></div><span class="tc-result">Mobile fixed in 2 days</span></div>
+    </div>
+    <div class="marquee-row r2">
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Got a full AI video trailer that looks like a <strong>$5,000 production</strong>. Used it on Instagram and TikTok. ROAS immediately improved."</div><div class="tc-who"><div class="tc-av">RC</div><div><div class="tc-name">Rachel C.</div><div class="tc-tag">Beauty Brand · USA</div></div></div><span class="tc-result">ROAS 4.2x</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"SEO work delivered results within 30 days. <strong>Organic traffic up 60%</strong> and I am not paying per click for half my customers anymore."</div><div class="tc-who"><div class="tc-av">NB</div><div><div class="tc-name">Nathan B.</div><div class="tc-tag">Pet Store · UK</div></div></div><span class="tc-result">+60% organic traffic</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"The Growth plan was <strong>the best investment</strong> I made for my store. Every single thing that was wrong got fixed and I finally have consistent daily orders."</div><div class="tc-who"><div class="tc-av">KH</div><div><div class="tc-name">Karen H.</div><div class="tc-tag">Fitness Brand · AU</div></div></div><span class="tc-result">Consistent daily orders</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Free audit identified problems I had been ignoring for months. Saw the report and immediately knew <strong>exactly why I was not making sales</strong>."</div><div class="tc-who"><div class="tc-av">TG</div><div><div class="tc-name">Tom G.</div><div class="tc-tag">Dropshipping · US</div></div></div><span class="tc-result">14 blockers identified</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Honest, fast, and delivered exactly what was promised. <strong>Store went from 0.7% to 3.9%</strong> conversion within the first week of the new design going live."</div><div class="tc-who"><div class="tc-av">EL</div><div><div class="tc-name">Emily L.</div><div class="tc-tag">Handmade Goods · CA</div></div></div><span class="tc-result">0.7% → 3.9% conversion</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Spent $2,000 on ads before the fix and made almost nothing back. After the redesign, same ad budget <strong>returned 4x</strong> in the first month."</div><div class="tc-who"><div class="tc-av">CP</div><div><div class="tc-name">Chris P.</div><div class="tc-tag">Tech Gadgets · SG</div></div></div><span class="tc-result">4x ROAS after fix</span></div>
+      <!-- Duplicate -->
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Got a full AI video trailer that looks like a <strong>$5,000 production</strong>. Used it on Instagram and TikTok. ROAS immediately improved."</div><div class="tc-who"><div class="tc-av">RC</div><div><div class="tc-name">Rachel C.</div><div class="tc-tag">Beauty Brand · USA</div></div></div><span class="tc-result">ROAS 4.2x</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"SEO work delivered results within 30 days. <strong>Organic traffic up 60%</strong> and I am not paying per click for half my customers anymore."</div><div class="tc-who"><div class="tc-av">NB</div><div><div class="tc-name">Nathan B.</div><div class="tc-tag">Pet Store · UK</div></div></div><span class="tc-result">+60% organic traffic</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"The Growth plan was <strong>the best investment</strong> I made for my store. Every single thing that was wrong got fixed and I finally have consistent daily orders."</div><div class="tc-who"><div class="tc-av">KH</div><div><div class="tc-name">Karen H.</div><div class="tc-tag">Fitness Brand · AU</div></div></div><span class="tc-result">Consistent daily orders</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Free audit identified problems I had been ignoring for months. Saw the report and immediately knew <strong>exactly why I was not making sales</strong>."</div><div class="tc-who"><div class="tc-av">TG</div><div><div class="tc-name">Tom G.</div><div class="tc-tag">Dropshipping · US</div></div></div><span class="tc-result">14 blockers identified</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Honest, fast, and delivered exactly what was promised. <strong>Store went from 0.7% to 3.9%</strong> conversion within the first week of the new design going live."</div><div class="tc-who"><div class="tc-av">EL</div><div><div class="tc-name">Emily L.</div><div class="tc-tag">Handmade Goods · CA</div></div></div><span class="tc-result">0.7% → 3.9% conversion</span></div>
+      <div class="tcard"><div class="tc-bars"><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div><div class="tc-bar"></div></div><div class="tc-q">"Spent $2,000 on ads before the fix and made almost nothing back. After the redesign, same ad budget <strong>returned 4x</strong> in the first month."</div><div class="tc-who"><div class="tc-av">CP</div><div><div class="tc-name">Chris P.</div><div class="tc-tag">Tech Gadgets · SG</div></div></div><span class="tc-result">4x ROAS after fix</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="gd"/>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="fcta-glow"></div>
+  <div class="fcta-inner reveal">
+    <div class="challenge-badge" style="margin-bottom:22px"><span class="green-dot"></span>Take the First Step</div>
+    <h2 class="fcta-h">Choose your<br/><em>motion.</em></h2>
+    <p class="fcta-sub">Your store already has traffic. It just needs someone who knows what is blocking the sales. Send me your URL before ordering anything. Free. No pressure.</p>
+    <div class="url-wrap">
+      <input type="text" class="url-input" id="storeUrl" placeholder="yourstore.myshopify.com"/>
+      <button class="url-submit" onclick="submitAudit()">Request Audit →</button>
+    </div>
+    <p id="auditOk" style="color:var(--g);font-size:.8rem;margin-bottom:16px">Store URL received. I will review it within 24 hours and come back with a full breakdown.</p>
+    <div class="fcta-note">
+      <span>✓ Free audit</span><span class="fcta-sep">|</span>
+      <span>✓ No payment needed</span><span class="fcta-sep">|</span>
+      <span>✓ Response within 24 hours</span><span class="fcta-sep">|</span>
+      <span>✓ Zero obligation</span>
+    </div>
+    <div class="cta-trust">
+      <div class="ct"><span class="ct-ico">🔒</span>Store details kept private</div>
+      <div class="ct"><span class="ct-ico">⚡</span>Same-day response</div>
+      <div class="ct"><span class="ct-ico">🆓</span>No charge, ever</div>
+      <div class="ct"><span class="ct-ico">🤝</span>No commitment required</div>
+    </div>
+    <div style="margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="#services" class="btn-s" style="font-size:.88rem;padding:13px 28px">Explore Services</a>
+      <button class="btn-p" onclick="openModal()" style="font-size:.88rem;padding:13px 28px">Get In Touch →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="ft-brand">
+      <div class="ft-logo">SHOPIFY<em>EXPERT</em></div>
+      <p>Professional Shopify store design, speed optimization, and eCommerce strategy. Built to convert traffic into consistent daily revenue.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#goals">Problems</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Store Design</a></li>
+        <li><a href="#services">Speed Fix</a></li>
+        <li><a href="#services">Klaviyo Email</a></li>
+        <li><a href="#services">SEO</a></li>
+        <li><a href="#services">AI Video</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Get Started</h4>
+      <ul>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#challenge">Free Audit</a></li>
+        <li><a href="#testimonials">Client Results</a></li>
+        <li><a href="#final-cta">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="fb-copy">© 2026 ShopifyExpert. All rights reserved.</div>
+    <div class="fb-dot"><span class="green-dot"></span>Taking New Clients Now</div>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL PROGRESS BAR ──────────────────────────────
+window.addEventListener('scroll',function(){
+  var s=document.documentElement.scrollTop||document.body.scrollTop;
+  var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('pbar').style.width=(h>0?Math.round(s/h*100):0)+'%';
+  document.getElementById('mainNav').classList.toggle('scrolled',s>60);
+  // Active nav
+  var cur='';
+  document.querySelectorAll('section[id],div[id]').forEach(function(sec){
+    if(s>=sec.offsetTop-120) cur=sec.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+},{passive:true});
+
+// ── SCROLL REVEAL (additive — no hiding first) ──────
+(function(){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:0.06,rootMargin:'0px 0px -10px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  setTimeout(function(){
+    document.querySelectorAll('.reveal').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight&&r.bottom>0){el.classList.add('in');io.unobserve(el);}
+    });
+  },60);
+})();
+
+// ── COUNTER ANIMATION ────────────────────────────────
+function animCount(el){
+  var tgt=parseFloat(el.dataset.t)||0;
+  var isDec=el.dataset.dec==='true';
+  var start=null;
+  function ease(t){return 1-Math.pow(1-t,3);}
+  function frame(ts){
+    if(!start)start=ts;
+    var p=Math.min((ts-start)/2200,1);
+    var v=tgt*ease(p);
+    el.textContent=isDec?v.toFixed(1):Math.floor(v);
+    if(p<1)requestAnimationFrame(frame);
+    else el.textContent=isDec?tgt.toFixed(1):Math.floor(tgt);
+  }
+  requestAnimationFrame(frame);
+}
+var cntIO=new IntersectionObserver(function(e){
+  e.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('.count').forEach(animCount);
+      cntIO.unobserve(entry.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.hero-stats,.results-counters').forEach(function(el){cntIO.observe(el);});
+
+// ── BAR FILL ANIMATION ───────────────────────────────
+var barIO=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.querySelectorAll('.bar-fill').forEach(function(bar,i){
+      var w=parseInt(bar.getAttribute('data-w'))||0;
+      bar.style.width='0%';bar.style.transition='none';
+      setTimeout(function(){
+        bar.style.transition='width '+(1.5+i*0.15)+'s cubic-bezier(0.22,1,0.36,1)';
+        bar.style.width=w+'%';
+        // Inline counter for speed bars
+        var row=bar.closest('.m-row');
+        if(row){
+          var spEl=row.querySelector('[id^=sp]');
+          if(spEl){
+            var tgt=parseInt(spEl.id.replace('sp',''));
+            var c=0,dur=1600,inc=tgt/(dur/16);
+            var t=setInterval(function(){c=Math.min(c+inc,tgt);spEl.textContent=Math.floor(c);if(c>=tgt)clearInterval(t);},16);
+          }
+        }
+      },250+i*220);
+    });
+    // Conversion rate
+    var cr=e.target.querySelector('#convR');
+    if(cr){
+      cr.textContent='0.0';
+      setTimeout(function(){
+        var c=0,t=setInterval(function(){c=Math.min(c+4.7/(2400/16),4.7);cr.textContent=c.toFixed(1);if(c>=4.7)clearInterval(t);},16);
+      },1100);
+    }
+    barIO.unobserve(e.target);
+  });
+},{threshold:0.1});
+document.querySelectorAll('.results-panel').forEach(function(el){barIO.observe(el);});
+
+// ── 3D CARD TILT ─────────────────────────────────────
+document.querySelectorAll('.goal-card,.svc-card,.proc-card,.price-card,.tcard').forEach(function(c){
+  c.style.transformStyle='preserve-3d';
+  c.addEventListener('mousemove',function(e){
+    var r=c.getBoundingClientRect();
+    var dx=(e.clientX-r.left-r.width/2)/(r.width/2);
+    var dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+    c.style.transform=c.classList.contains('pop')?
+      'scale(1.04) translateY(-6px) rotateX('+(-dy*6)+'deg) rotateY('+(dx*6)+'deg)':
+      'translateY(-6px) rotateX('+(-dy*6)+'deg) rotateY('+(dx*6)+'deg)';
+  });
+  c.addEventListener('mouseleave',function(){
+    c.style.transform=c.classList.contains('pop')?'scale(1.04)':'';
+    setTimeout(function(){c.style.transform=c.classList.contains('pop')?'scale(1.04)':'';},300);
+  });
+});
+
+// ── LIVE BADGE COUNT ─────────────────────────────────
+var lbEl=document.getElementById('lbN');
+var lbCts=[2,3,3,4,3,2,3,5,3,4];
+var lbI=0;
+setInterval(function(){lbI=(lbI+1)%lbCts.length;if(lbEl)lbEl.textContent=lbCts[lbI];},9000);
+
+// ── SOCIAL PROOF POPUP ───────────────────────────────
+var proofMsgs=[
+  {ico:'⚡',t:'Speed: 28 → 96/100',s:'Fashion store full rebuild done'},
+  {ico:'💰',t:'$3,400 Recovered',s:'Klaviyo flows live this week'},
+  {ico:'📈',t:'Conv. Rate 0.9% → 4.2%',s:'Full redesign completed in 3 days'},
+  {ico:'🚀',t:'New Store Onboarded',s:'14 conversion blockers fixed'},
+  {ico:'🛒',t:'Cart Abandonment -70%',s:'Abandoned cart emails now running'},
+  {ico:'⭐',t:'5-Star Review Received',s:'Growth plan delivery confirmed'},
+];
+var pIdx=0;
+var pp=document.getElementById('proofPopup');
+function showProof(){
+  var m=proofMsgs[pIdx];
+  document.getElementById('ppIco').textContent=m.ico;
+  document.getElementById('ppT').textContent=m.t;
+  document.getElementById('ppS').textContent=m.s;
+  pp.classList.add('show');
+  setTimeout(function(){pp.classList.remove('show');pIdx=(pIdx+1)%proofMsgs.length;},4500);
+}
+setTimeout(showProof,3000);
+setInterval(showProof,14000);
+
+// ── MODAL ────────────────────────────────────────────
+function openModal(){document.getElementById('contactModal').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('contactModal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('contactModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+function submitModal(){
+  var n=document.getElementById('mName').value.trim();
+  var em=document.getElementById('mEmail').value.trim();
+  var st=document.getElementById('mStore').value.trim();
+  if(!n||!em||!st){alert('Please fill in your name, email, and store URL.');return;}
+  document.getElementById('modalForm').style.display='none';
+  document.getElementById('modalSuccess').style.display='block';
+}
+
+// ── URL AUDIT SUBMIT ─────────────────────────────────
+function submitAudit(){
+  var url=document.getElementById('storeUrl').value.trim();
+  if(!url){document.getElementById('storeUrl').focus();return;}
+  document.getElementById('auditOk').style.display='block';
+  document.getElementById('storeUrl').value='';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var inp=document.getElementById('storeUrl');
+  if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter')submitAudit();});
+});
+</script>
+</body>
+</html>
